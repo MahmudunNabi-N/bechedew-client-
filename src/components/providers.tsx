@@ -56,6 +56,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null);
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPending, session?.user?.id, refresh]);
 
   const logout = useCallback(async () => {
