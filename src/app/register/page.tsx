@@ -56,7 +56,6 @@ export default function RegisterPage() {
         email: values.email,
         password: values.password,
         image: values.profileImage || undefined,
-        // @ts-expect-error additional fields defined on the server
         role: values.role,
         businessName: values.businessName || undefined,
         businessDescription: values.businessDescription || undefined,

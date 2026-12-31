@@ -20,7 +20,7 @@ const schema = z.object({
   businessName: z.string().min(2, "Business name is required").max(120),
   businessDescription: z.string().max(2000).default(""),
   phone: z.string().max(30).optional().default(""),
-  nidOrDocument: z.string().url("Enter a valid document/image URL").or(z.literal("")).max(2000).optional(),
+  nidOrDocument: z.union([z.string().url("Enter a valid document/image URL").max(2000), z.literal("")]).optional(),
 });
 type Values = z.infer<typeof schema>;
 
