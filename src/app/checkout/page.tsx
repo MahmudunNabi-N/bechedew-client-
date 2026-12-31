@@ -40,7 +40,7 @@ function CheckoutForm() {
     enabled: Boolean(listingId),
   });
 
-  const { register, handleSubmit, formState: { errors } } = useForm<Values>({
+  const { register, handleSubmit, formState: { errors } } = useForm<z.input<typeof schema>, any, Values>({
     resolver: zodResolver(schema),
     defaultValues: { fullName: "", phone: "", address: "", city: "Dhaka", notes: "" },
   });

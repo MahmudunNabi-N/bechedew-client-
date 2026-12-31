@@ -36,7 +36,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
     queryFn: () => api.get<Category[]>("/api/categories", false),
   });
 
-  const form = useForm<Values>({
+  const form = useForm<z.input<typeof schema>, any, Values>({
     resolver: zodResolver(schema),
     values: listing
       ? {

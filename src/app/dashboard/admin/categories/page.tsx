@@ -28,7 +28,7 @@ export default function AdminCategoriesPage() {
   const [deleting, setDeleting] = useState<Category | null>(null);
   const [showForm, setShowForm] = useState(false);
 
-  const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { isActive: true } });
+  const form = useForm<z.input<typeof schema>, any, Values>({ resolver: zodResolver(schema), defaultValues: { isActive: true } });
 
   const { data: categories, isLoading } = useQuery<Category[]>({
     queryKey: ["admin-categories"],

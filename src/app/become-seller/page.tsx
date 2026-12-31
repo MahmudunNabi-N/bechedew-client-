@@ -35,7 +35,7 @@ export default function BecomeSellerPage() {
     enabled: isAuthenticated,
   });
 
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<Values>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<z.input<typeof schema>, any, Values>({ resolver: zodResolver(schema) });
 
   useEffect(() => {
     if (application) {
