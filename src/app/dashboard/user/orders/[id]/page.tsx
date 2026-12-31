@@ -63,8 +63,8 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
   });
 
   const pay = useMutation({
-    mutationFn: () => api.post<{ gatewayUrl: string }>(`/api/orders/${id}/pay`),
-    onSuccess: (d) => { window.location.href = d.gatewayUrl; },
+    mutationFn: () => api.post<{ checkoutUrl: string }>(`/api/orders/${id}/pay`),
+    onSuccess: (d) => { window.location.href = d.checkoutUrl; },
     onError: (e: any) => toast.error(e?.message ?? "Could not start payment"),
   });
 
@@ -170,7 +170,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
             </dl>
             <div className="mt-5 flex flex-wrap gap-2">
               {order.paymentStatus === "unpaid" && order.status === "pending" && isBuyerView && (
-                <Button onClick={() => pay.mutate()} disabled={pay.isPending}><CreditCard /> Pay via SSLCommerz</Button>
+                <Button onClick={() => pay.mutate()} disabled={pay.isPending}><CreditCard /> Pay via Stripe</Button>
               )}
               {order.paymentStatus === "paid" && <Button variant="outline" onClick={downloadReceipt}><Download /> Download receipt</Button>}
               {order.paymentStatus === "paid" && isBuyerView && !order.refundRequested && order.status !== "refunded" && (

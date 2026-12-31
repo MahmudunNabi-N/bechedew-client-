@@ -56,10 +56,10 @@ export default function AdminTransactionsPage() {
                 <tbody>
                   {data.results.map((p) => (
                     <tr key={p._id} className="border-b border-neutral-50 last:border-0 hover:bg-cream/50">
-                      <td className="max-w-56 truncate px-5 py-3.5 font-mono text-xs font-semibold">{p.transactionId}</td>
+                      <td className="max-w-56 px-5 py-3.5 font-mono text-xs font-semibold"><span className="block truncate">{p.transactionId}</span>{(p as any).stripePaymentIntentId && <span className="mt-0.5 block truncate text-[11px] font-normal text-muted-foreground">{(p as any).stripePaymentIntentId}</span>}</td>
                       <td className="px-5 py-3.5 font-mono text-xs">#{String((p.order as any)?._id ?? p.orderId).slice(-8).toUpperCase()}</td>
                       <td className="px-5 py-3.5 font-semibold">{formatBDT(p.amount)}</td>
-                      <td className="px-5 py-3.5 capitalize">{p.method ?? "sslcommerz"}</td>
+                      <td className="px-5 py-3.5 capitalize">{p.method ?? "stripe"}</td>
                       <td className="px-5 py-3.5"><Badge tone={paymentTone(p.status)}>{p.status}</Badge></td>
                       <td className="px-5 py-3.5 text-muted-foreground">{formatDate(p.createdAt)}</td>
                     </tr>

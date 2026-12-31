@@ -36,7 +36,7 @@ export function Footer() {
             <Logo dark />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
               Bangladesh&apos;s trusted community marketplace for pre-owned products. Verified sellers,
-              moderated listings and secure SSLCommerz payments — from Dhaka to every district.
+              moderated listings and secure Stripe payments — from Dhaka to every district.
             </p>
             <div className="mt-5 space-y-2 text-sm text-white/80">
               <p className="flex items-center gap-2"><MapPin className="size-4 text-lime-accent" /> House 12, Road 5, Dhanmondi, Dhaka 1205</p>
@@ -108,7 +108,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-white/60 sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} Bechedaw.com — Buy and sell pre-owned with confidence.</p>
-          <p>Made in Bangladesh · Secure payments by SSLCommerz</p>
+          <p>Made in Bangladesh · Secure payments by Stripe</p>
         </div>
       </div>
     </footer>

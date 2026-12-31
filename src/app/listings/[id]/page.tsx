@@ -169,7 +169,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
           <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
             <PackageCheck className="mt-0.5 size-4 shrink-0 text-brand-600" />
-            Pay securely via SSLCommerz. Your order is confirmed only after payment verification on our server.
+            Pay securely via Stripe Checkout. Your order is confirmed only after Stripe webhook verification on our server.
           </p>
         </div>
       </div>

@@ -52,7 +52,7 @@ Start the server first (`bechedaw-server` repo: `npm run seed && npm run dev`), 
 | Seller | `seller@bechedaw.com` | `Seller123!` |
 | Buyer | `buyer@bechedaw.com` | `Buyer123!` |
 
-Payment testing: use SSLCommerz sandbox from any listing (Buy Now → gateway). AI assistant: works without a Gemini key (grounded DB search); add `GEMINI_API_KEY` on the server for full Gemini replies.
+Payment testing: payments run through **Stripe-hosted Checkout** (test card `4242 4242 4242 4242` when the server has `sk_test_...` keys; orders confirm only after the server verifies Stripe's webhook — see the server README for Stripe CLI webhook setup). No publishable key is needed in the browser. AI assistant: works without a Gemini key (grounded DB search); add `GEMINI_API_KEY` on the server for full Gemini replies.
 
 ## Route map
 

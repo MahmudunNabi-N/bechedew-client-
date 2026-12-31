@@ -43,7 +43,7 @@ function SuccessContent() {
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-brand-50 text-brand-700"><CheckCircle2 className="size-9" /></span>
             <h1 className="mt-5 font-display text-3xl text-charcoal">Payment successful</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Your SSLCommerz payment was verified on our server. The seller has been notified and will ship soon.
+              Stripe confirmed your payment via webhook and our server verified it. The seller has been notified and will ship soon.
             </p>
           </>
         ) : (
@@ -51,7 +51,7 @@ function SuccessContent() {
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-amber-50 text-amber-700"><Loader2 className="size-8 animate-spin" /></span>
             <h1 className="mt-5 font-display text-3xl text-charcoal">Verifying payment…</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              We are confirming your payment with SSLCommerz. This usually takes a few seconds.
+              We are waiting for Stripe&apos;s signed webhook to confirm your payment. This usually takes a few seconds — your order is <strong>not</strong> marked paid until it arrives.
             </p>
           </>
         )}
@@ -59,6 +59,7 @@ function SuccessContent() {
         {data?.order && (
           <dl className="mx-auto mt-6 max-w-sm space-y-2 rounded-2xl bg-cream p-4 text-left text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Order ID</dt><dd className="font-mono text-xs font-semibold">{data.order._id}</dd></div>
+            {params.get("session_id") && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Stripe session</dt><dd className="break-all font-mono text-[11px] font-semibold">{params.get("session_id")}</dd></div>}
             <div className="flex justify-between"><dt className="text-muted-foreground">Amount</dt><dd className="font-semibold">{formatBDT(data.order.amount)}</dd></div>
             <div className="flex justify-between"><dt className="text-muted-foreground">Payment</dt><dd className="font-semibold capitalize">{data.order.paymentStatus}</dd></div>
             <div className="flex justify-between"><dt className="text-muted-foreground">Status</dt><dd className="font-semibold capitalize">{data.order.status}</dd></div>

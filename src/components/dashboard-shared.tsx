@@ -101,8 +101,8 @@ export function OrdersList({
   });
 
   const payMutation = useMutation({
-    mutationFn: async (orderId: string) => api.post<{ gatewayUrl: string }>(`/api/orders/${orderId}/pay`),
-    onSuccess: (d) => { window.location.href = d.gatewayUrl; },
+    mutationFn: async (orderId: string) => api.post<{ checkoutUrl: string }>(`/api/orders/${orderId}/pay`),
+    onSuccess: (d) => { window.location.href = d.checkoutUrl; },
     onError: (e: any) => toast.error(e?.message ?? "Could not start payment"),
   });
 

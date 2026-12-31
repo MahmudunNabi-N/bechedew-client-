@@ -90,7 +90,7 @@ export default function HomePage() {
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-sm">
               <div><dt className="sr-only">Listings</dt><dd><span className="font-display text-2xl text-lime-accent">{featured?.length ? "8+" : "—"}</span> <span className="text-white/70">featured deals live now</span></dd></div>
               <div><dd><span className="font-display text-2xl text-lime-accent">64</span> <span className="text-white/70">districts served</span></dd></div>
-              <div><dd><span className="font-display text-2xl text-lime-accent">100%</span> <span className="text-white/70">SSLCommerz protected</span></dd></div>
+              <div><dd><span className="font-display text-2xl text-lime-accent">100%</span> <span className="text-white/70">Stripe protected</span></dd></div>
             </dl>
           </motion.div>
 
@@ -107,7 +107,7 @@ export default function HomePage() {
               <span className="grid size-10 place-items-center rounded-full bg-brand-50 text-brand-700"><BadgeCheck className="size-5" /></span>
               <div>
                 <p className="text-sm font-semibold leading-tight">Order verified</p>
-                <p className="text-xs text-muted-foreground">Payment confirmed via SSLCommerz</p>
+                <p className="text-xs text-muted-foreground">Payment confirmed via Stripe webhook</p>
               </div>
             </div>
             <div className="absolute -top-4 -right-3 flex items-center gap-2 rounded-full bg-lime-accent px-4 py-2 text-sm font-semibold text-brand-900 shadow-lift">
@@ -182,7 +182,7 @@ export default function HomePage() {
           {[
             { step: "01", title: "Create your account", text: "Register as a buyer instantly, or apply to become a verified seller with your NID document." },
             { step: "02", title: "List or browse products", text: "Sellers list with photos and honest conditions. Buyers search by price, city, condition and category." },
-            { step: "03", title: "Pay securely", text: "Checkout through SSLCommerz. Your payment is verified on our server before the seller ships." },
+            { step: "03", title: "Pay securely", text: "Checkout through Stripe. Your payment is verified by webhook on our server before the seller ships." },
             { step: "04", title: "Receive & review", text: "Get your product, confirm delivery, and review the seller to keep the community trustworthy." },
           ].map((s) => (
             <motion.div key={s.step} {...fadeUp} className="rounded-2xl border border-neutral-200/80 bg-white p-6 shadow-soft">
@@ -205,7 +205,7 @@ export default function HomePage() {
             {[
               { Icon: BadgeCheck, title: "Verified Sellers", text: "Sellers are approved by our team after NID review before they can list anything." },
               { Icon: ShieldCheck, title: "Moderated Listings", text: "Every listing is checked for accuracy and policy compliance before it goes live." },
-              { Icon: CreditCard, title: "Secure Payments", text: "SSLCommerz protects every taka — orders confirm only after server-side verification." },
+              { Icon: CreditCard, title: "Secure Payments", text: "Stripe protects every taka — orders confirm only after server-side webhook verification." },
               { Icon: MessageSquareQuote, title: "Community Reviews", text: "Real buyers review delivered orders, so quality sellers earn their reputation." },
               { Icon: Sparkles, title: "AI Shopping Assistant", text: "Ask in plain Banglish or English — the assistant searches only real, live listings." },
             ].map(({ Icon, title, text }) => (

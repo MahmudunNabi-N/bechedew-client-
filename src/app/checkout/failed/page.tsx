@@ -18,8 +18,8 @@ function FailedContent() {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-red-50 text-red-700"><XCircle className="size-9" /></span>
         <h1 className="mt-5 font-display text-3xl text-charcoal">Payment {reason === "cancel" ? "cancelled" : "failed"}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Your payment was not completed at SSLCommerz, so no order was confirmed and no money was taken by Bechedaw.
-          {orderId ? " You can retry payment from My Orders." : ""} If money was deducted by your bank, it will be refunded by the gateway within a few business days.
+          Your payment was not completed on Stripe, so no order was confirmed and no money was taken by Bechedaw.
+          {orderId ? " You can retry payment from My Orders." : ""} If your card shows a temporary hold, Stripe will release it automatically within a few business days.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           {orderId ? (

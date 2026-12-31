@@ -113,7 +113,7 @@ function AdminOrders() {
         open={Boolean(refundTarget)}
         onOpenChange={(v) => !v && setRefundTarget(null)}
         title="Record a refund?"
-        description={`Order #${String(refundTarget?._id ?? "").slice(-8).toUpperCase()} (${refundTarget ? formatBDT(refundTarget.amount) : ""}) will be marked refunded and both parties notified. For live SSLCommerz refunds, also process it in the merchant panel.`}
+        description={`Order #${String(refundTarget?._id ?? "").slice(-8).toUpperCase()} (${refundTarget ? formatBDT(refundTarget.amount) : ""}) will be marked refunded and both parties notified. A Stripe refund is created automatically when a PaymentIntent is on file.`}
         confirmLabel="Record refund"
         busy={refund.isPending}
         onConfirm={() => refundTarget && refund.mutate(refundTarget._id)}

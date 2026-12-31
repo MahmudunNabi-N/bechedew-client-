@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Bechedaw.com",
   },
   description:
-    "Buy and sell quality pre-owned electronics, furniture, vehicles, books and more in Bangladesh. Verified sellers, moderated listings, secure SSLCommerz payments and an AI shopping assistant.",
+    "Buy and sell quality pre-owned electronics, furniture, vehicles, books and more in Bangladesh. Verified sellers, moderated listings, secure Stripe payments and an AI shopping assistant.",
   keywords: ["Bangladesh marketplace", "buy sell pre-owned", "used phone Dhaka", "second hand furniture", "Bechedaw"],
   openGraph: {
     title: "Bechedaw.com — Trusted Pre-Owned Marketplace",

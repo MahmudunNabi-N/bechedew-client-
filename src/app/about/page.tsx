@@ -27,7 +27,7 @@ export default function AboutPage() {
           </p>
           <p className="mt-3 leading-relaxed text-charcoal/80">
             Bechedaw.com connects those people safely: sellers are verified with NID review, listings are moderated
-            before they go live, payments run through SSLCommerz with server-side verification, and buyers can review
+            before they go live, payments run through Stripe with server-side webhook verification, and buyers can review
             every delivered order. The result is a calmer, more trustworthy way to trade pre-owned goods — good for
             your wallet and for the planet.
           </p>
@@ -35,7 +35,7 @@ export default function AboutPage() {
             {[
               { Icon: BadgeCheck, title: "Verified sellers", text: "NID-reviewed, admin-approved." },
               { Icon: ShieldCheck, title: "Moderated listings", text: "Checked before they go live." },
-              { Icon: CreditCard, title: "Secure payments", text: "SSLCommerz, verified server-side." },
+              { Icon: CreditCard, title: "Secure payments", text: "Stripe, verified server-side." },
               { Icon: Sparkles, title: "AI assistant", text: "Finds real listings by budget & city." },
             ].map(({ Icon, title, text }) => (
               <div key={title} className="rounded-2xl border border-neutral-200/80 bg-white p-4 shadow-soft">
@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div>
             <h3 className="font-semibold text-charcoal">For buyers</h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
-              <li>Pay only through Bechedaw checkout (SSLCommerz) — never advance money outside the platform.</li>
+              <li>Pay only through Bechedaw checkout (Stripe) — never advance money outside the platform.</li>
               <li>Check the product condition description and seller reviews before ordering.</li>
               <li>Confirm delivery in your dashboard so sellers can keep their track record.</li>
             </ul>

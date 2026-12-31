@@ -48,14 +48,14 @@ function CheckoutForm() {
   const orderMutation = useMutation({
     mutationFn: async (values: Values) => {
       const order = await api.post<any>("/api/orders", { listingId, shippingAddress: values });
-      const payment = await api.post<{ gatewayUrl: string; sandbox?: boolean }>(`/api/orders/${order._id}/pay`);
+      const payment = await api.post<{ checkoutUrl: string; sessionId: string; testMode?: boolean }>(`/api/orders/${order._id}/pay`);
       return { order, payment };
     },
     onSuccess: ({ payment }) => {
       setPaying(false);
-      if (payment.sandbox) toast.info("SSLCommerz sandbox — use a test payment at the gateway. No real money moves.");
-      // Redirect to the real SSLCommerz gateway page.
-      window.location.href = payment.gatewayUrl;
+      if (payment.testMode) toast.info("Stripe test mode — use card 4242 4242 4242 4242. No real money moves.");
+      // Redirect to the hosted Stripe Checkout page.
+      window.location.href = payment.checkoutUrl;
     },
     onError: (e: any) => {
       setPaying(false);
@@ -95,6 +95,7 @@ function CheckoutForm() {
   }
 
   const onSubmit = (values: Values) => {
+    if (paying || orderMutation.isPending) return; // prevent duplicate submissions
     setPaying(true);
     orderMutation.mutate(values);
   };
@@ -102,7 +103,7 @@ function CheckoutForm() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl text-charcoal sm:text-4xl">Checkout</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Confirm delivery details — you will then pay securely via SSLCommerz. The order confirms only after gateway verification.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Confirm delivery details — you will then pay securely via Stripe Checkout. The order confirms only after Stripe&apos;s webhook is verified on our server.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-5">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 lg:col-span-3" noValidate>
@@ -130,17 +131,17 @@ function CheckoutForm() {
           </Card>
 
           <Card className="border-brand-200 bg-brand-50/60 p-6">
-            <p className="flex items-center gap-2 text-sm font-medium text-brand-900"><Lock className="size-4" /> Secure SSLCommerz payment</p>
+            <p className="flex items-center gap-2 text-sm font-medium text-brand-900"><Lock className="size-4" /> Secure Stripe Checkout</p>
             <p className="mt-1.5 text-sm leading-relaxed text-brand-900/75">
-              You will be redirected to SSLCommerz (bKash, Nagad, cards &amp; net banking supported in live mode).
-              Bechedaw verifies the gateway response on the server before confirming your order — we never mark
-              payments successful from the browser redirect alone.
+              You will be redirected to Stripe&apos;s hosted checkout to pay by card. Bechedaw confirms your order
+              only after Stripe&apos;s signed webhook is verified on our server — never from the browser redirect alone.
+              In test mode, use card <span className="font-mono font-semibold">4242 4242 4242 4242</span> with any future date and CVC.
             </p>
           </Card>
 
           <Button type="submit" size="lg" className="w-full" disabled={paying || orderMutation.isPending}>
             {(paying || orderMutation.isPending) ? <Loader2 className="animate-spin" /> : <CreditCard />}
-            {paying ? "Creating order & redirecting…" : `Pay ${formatBDT(listing.price)} via SSLCommerz`}
+            {paying ? "Creating order & redirecting…" : `Pay ${formatBDT(listing.price)} with Stripe`}
           </Button>
         </form>
 
